@@ -40,8 +40,8 @@ lint: ## Run golangci-lint
 	@command -v golangci-lint >/dev/null 2>&1 || { echo "golangci-lint not installed" >&2; exit 1; }
 	golangci-lint run ./...
 
-check: fmt-check-test fmt lint test ## Run regression and quality checks (fmt + lint + test)
-	@echo "All quality checks passed"
+check: fmt-check-test fmt ## Run regression and quality checks (fmt + lint + test)
+	dva ci check
 
 clean: ## Remove test and coverage artifacts
 	@echo "Cleaning..."
