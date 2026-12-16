@@ -1,20 +1,64 @@
 ci:
+  contract: standard
+  checks:
+    lint:
+      run: "make lint"
+    coverage-tests:
+      run: "make test"
+    formatting-contract:
+      run: "make fmt-check-test"
+    race-tests:
+      run: "go test -race ./..."
+    go-vet:
+      run: "go vet ./..."
+    staged-diff:
+      run: "git diff --cached --check"
+  dev:
+    timeout: 5m
+    steps:
+      - uses: go-vet
+  commit:
+    timeout: 5m
+    steps:
+      - uses: staged-diff
+      - uses: go-vet
+        depends_on: [staged-diff]
+  integrate:
+    timeout: 10m
+    steps:
+      - uses: lint
+      - uses: coverage-tests
+        depends_on: [lint]
+  full:
+    timeout: 30m
+    steps:
+      - uses: go-vet
+      - uses: lint
+        depends_on: [go-vet]
+      - uses: coverage-tests
+        depends_on: [lint]
+      - uses: formatting-contract
+        depends_on: [coverage-tests]
+      - uses: race-tests
+        depends_on: [formatting-contract]
   profiles:
     check:
-      description: Run local lint and race tests with coverage
+      description: "Run local lint and race tests with coverage"
       timeout: 10m
       steps:
-        - name: lint
-          run: make lint
-        - name: coverage-tests
-          run: make test
+        - uses: lint
+        - uses: coverage-tests
           depends_on: [lint]
     github-test:
-      description: Verify the Make formatting contract and run race tests
+      description: "Verify the Make formatting contract and run race tests"
       timeout: 15m
       steps:
-        - name: formatting-contract
-          run: make fmt-check-test
-        - name: race-tests
-          run: go test -race ./...
+        - uses: formatting-contract
+        - uses: race-tests
           depends_on: [formatting-contract]
+    context:
+      description: Check resolved documentation references with local CE and DVA
+      timeout: 1m
+      steps:
+        - name: context
+          run: dva manifest --json | ce validate context . --dva-manifest - --strict --json
