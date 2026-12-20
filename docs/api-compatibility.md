@@ -8,8 +8,8 @@ published, every exported declaration in that tagged source becomes the initial
 public API baseline for `github.com/gizzahub/gzh-cli-core`.
 
 The module's `go 1.26` directive is the consumer minimum Go version. The
-`toolchain go1.27.4` directive and the CI pin are preferred development and CI
-settings, not a consumer compatibility floor.
+`toolchain` directive in `go.mod` selects the preferred compiler for development
+and CI.
 
 ## Public packages
 
