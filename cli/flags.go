@@ -15,6 +15,7 @@ type GlobalFlags struct {
 }
 
 // AddGlobalFlags adds common global flags to a command.
+// For v2 commands use AddGlobalV2Flags to validate diagnostic combinations.
 func AddGlobalFlags(cmd *cobra.Command, flags *GlobalFlags) {
 	cmd.PersistentFlags().BoolVarP(&flags.Verbose, "verbose", "v", false, "Enable verbose output")
 	cmd.PersistentFlags().BoolVarP(&flags.Quiet, "quiet", "q", false, "Suppress non-essential output")
@@ -33,6 +34,9 @@ type OutputFlags struct {
 }
 
 // AddOutputFlags adds output formatting flags to a command.
+//
+// Deprecated: use AddOutputV2Flags for the v2 contract. This legacy helper
+// reserves --output for a file path and cannot be combined with v2 flags.
 func AddOutputFlags(cmd *cobra.Command, flags *OutputFlags) {
 	cmd.Flags().StringVarP(&flags.Format, "format", "f", "text", "Output format (json, yaml, table, text)")
 	cmd.Flags().StringVarP(&flags.Output, "output", "o", "", "Output file (default: stdout)")

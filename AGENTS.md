@@ -16,7 +16,8 @@ This file provides LLM-optimized guidance for Claude Code when working with this
 
 ---
 
-Use [the CI declaration](dva.yml) and `dva ci --list --json` to choose a gate.
+Use [the CI declaration](dva.yml) and `dva ci --list` to choose a gate.
+Request `--json` only when full output is needed.
 Follow `quality:verification-workflow` for evidence. The optional `dva ci context`
 profile requires CE and checks resolved documentation references locally.
 
@@ -42,7 +43,7 @@ Core library providing common utilities across all gzh-cli tools:
 | `testutil` | Test helpers | `TempDir`, `Assert*`, `Capture` |
 | `errors` | Error handling | Sentinel errors, `Wrap*`, validation |
 | `config` | Config loading | `Loader`, env helpers |
-| `cli` | Cobra helpers | `GlobalFlags`, `Output` |
+| `cli` | Cobra helpers | `OutputV2Flags`, `ValidateOutputTree`, `Output` |
 | `version` | Version info | `Info`, `Get()` |
 
 ---
@@ -65,6 +66,9 @@ go fmt ./...
 ## Important Rules
 
 ### Adding New Utilities
+
+For new CLI consumers follow the [v2 registration and testing guide](docs/api-compatibility.md#cli-output-v2).
+Keep the published v0.1.0 interfaces intact.
 
 1. Keep packages focused - one concern per package
 2. Write tests for all public functions
