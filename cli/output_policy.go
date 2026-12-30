@@ -26,6 +26,9 @@ var reservedFlags = map[string]string{
 }
 
 func declareOutput(cmd *cobra.Command, policy, help string) {
+	// Cobra sends automatic usage to stdout on failures. Keep that stream
+	// available for results and leave error messages on stderr.
+	cmd.SilenceUsage = true
 	if cmd.Annotations == nil {
 		cmd.Annotations = make(map[string]string)
 	}

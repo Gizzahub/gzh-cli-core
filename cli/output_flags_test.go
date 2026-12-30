@@ -46,7 +46,17 @@ func outputFixture(t *testing.T, rows int, args ...string) (OutputOptions, strin
 	cmd.SetErr(&diagnostics)
 	cmd.SetArgs(append([]string{}, args...))
 	err := cmd.Execute()
+	if err != nil && diagnostics.Len() == 0 {
+		t.Errorf("missing stderr diagnostic for %v", err)
+	}
 	return selection, output.String(), effects, err
+}
+
+func TestOutputV2ExplicitHelp(t *testing.T) {
+	_, raw, effects, err := outputFixture(t, 0, "--help")
+	if err != nil || effects != 0 || !strings.Contains(raw, "--output") {
+		t.Fatalf("help=%q effects=%d err=%v", raw, effects, err)
+	}
 }
 
 func TestOutputV2Documents(t *testing.T) {
